@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD. Tasrik Hossain - Gallery | Award</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-RX8+QSDCUQs6cHycWc58vLO1C0F7ZNHvgvtR59KFF3S9jR1OwHZMoK8sjbrU6B6Z45w5TxF6FFVJw5qUe9O7Mg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Main Script -->
+  <script defer src="js/script.js"></script>
+  <link rel="icon" href="images/felcon.png" type="image/x-icon">
+  <!-- Include Font Awesome CDN for icons -->
+</head>
+<body>
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | MIT Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a192f 0%, #172a45 100%);
+            color: #e6f1ff;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #64ffda, #00aaff, #ff00aa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin: 1.5rem 0;
+            animation: glow 3s infinite alternate;
+            line-height: 1.2;
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(0, 170, 255, 0.7), 0 0 30px rgba(255, 0, 170, 0.4);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a8b2d1;
+            margin-bottom: 1.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            background: rgba(23, 42, 69, 0.8);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            color: #a8b2d1;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(100, 255, 218, 0.1);
+            color: #64ffda;
+            border-color: #64ffda;
+            transform: translateY(-2px);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            height: 280px;
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), 0 0 25px rgba(100, 255, 218, 0.15);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(10, 25, 47, 0.95));
+            padding: 1.8rem;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #64ffda;
+        }
+
+        .gallery-desc {
+            font-size: 0.95rem;
+            color: #a8b2d1;
+            line-height: 1.5;
+        }
+
+        .gallery-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .badge-award {
+            background: rgba(255, 171, 0, 0.9);
+            color: #0a192f;
+        }
+
+        .badge-design {
+            background: rgba(41, 121, 255, 0.9);
+            color: white;
+        }
+
+        .badge-org {
+            background: rgba(0, 200, 83, 0.9);
+            color: white;
+        }
+
+        .badge-project {
+            background: rgba(233, 30, 99, 0.9);
+            color: white;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 25, 47, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: rgba(23, 42, 69, 0.95);
+            border-radius: 16px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal.open .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 60vh;
+            object-fit: contain;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #64ffda;
+        }
+
+        .modal-desc {
+            font-size: 1.05rem;
+            color: #a8b2d1;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            color: #a8b2d1;
+        }
+
+        .meta-item i {
+            margin-right: 0.5rem;
+            color: #64ffda;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(23, 42, 69, 0.9);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            color: #64ffda;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(100, 255, 218, 0.2);
+            color: #a8b2d1;
+            font-size: 0.9rem;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        /* Animation delays */
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+        .gallery-item:nth-child(7) { animation-delay: 0.7s; }
+        .gallery-item:nth-child(8) { animation-delay: 0.8s; }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .gallery-item {
+                height: 240px;
+            }
+            
+            .modal-body {
+                padding: 1.5rem;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.05rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item {
+                height: 280px;
+            }
+            
+            .filter-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+        /* Fixed Top Center Return Home Button */
+.btn-return-home {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.2rem;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Icon styling */
+.btn-return-home i {
+    font-size: 1rem;
+}
+
+/* Hover Effect */
+.btn-return-home:hover {
+    background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .btn-return-home {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.875rem;
+        gap: 0.3rem;
+    }
+    .btn-return-home i {
+        font-size: 0.875rem;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <a href="index.html" class="btn-return-home" aria-label="Return to Home Page">
+    <i class="fas fa-home"></i> Return Home 
+</a>
+
+    <div class="container">
+        <header>
+            <h1>Awards & Projects Gallery</h1>
+            <p class="subtitle">Showcasing achievements, designs, and innovative projects</p>
+        </header>
+
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="awards">Awards</button>
+            <button class="filter-btn" data-filter="designs">Designs</button>
+            <button class="filter-btn" data-filter="organizations">Organizations</button>
+            <button class="filter-btn" data-filter="projects">Projects</button>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Award 1 -->
+            <div class="gallery-item" data-category="awards">
+                <div class="gallery-badge badge-award">
+                    <i class="fas fa-trophy"></i> Award
+                </div>
+                <img src="images/Gallery/award/DRMC award.png" class="gallery-img"> 
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">2024 – DRMC National Tech Carnival</h3>
+                    <p class="gallery-desc">Silver Medal (2nd/400+ National Teams); GAFS: AI-powered fire shield.</p>
+                </div>
+            </div>
+
+            <!-- Organization 1 -->
+            <div class="gallery-item" data-category="organizations">
+                <div class="gallery-badge badge-org">
+                    <i class="fas fa-users"></i> Organization
+                </div>
+                <img src="images/Gallery/organization/thesis.png" alt="Research Team Leadership" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Research Team Leadership</h3>
+                    <p class="gallery-desc">Leading the paper writing research group at campus</p>
+                </div>
+            </div>
+
+            
+
+            <!-- Project 1 -->
+            <div class="gallery-item" data-category="projects">
+                <div class="gallery-badge badge-project">
+                    <i class="fas fa-flask"></i> Project
+                </div>
+                <img src="images/Gallery/projects/b9.jpeg" alt="GAFS-ULTRA Implementation" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">GAFS-ULTRA Exhibition</h3>
+                    <p class="gallery-desc">Showing DU at our product in National Competition</p>
+                </div>
+            </div>
+
+            <!-- Award 2 -->
+            <div class="gallery-item" data-category="awards">
+                <div class="gallery-badge badge-award">
+                    <i class="fas fa-award"></i> Award
+                </div>
+                <img src="images/Gallery/award/DU award.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">2025 – National Science & Technology Carnival</h3>
+                    <p class="gallery-desc">Silver Medal; GAFS: AI-powered fire shield (Exhibition).</p>
+                </div>
+            </div>
+
+            <!-- Award 3 -->
+            <div class="gallery-item" data-category="awards">
+                <div class="gallery-badge badge-award">
+                    <i class="fas fa-award"></i> Award
+                </div>
+                <img src="images/Gallery/award/Ibn award.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">2024 – Ibn Al-Haytham Science Fest</h3>
+                    <p class="gallery-desc">Bronze Medal (3rd/340+ National Teams); GAFS: AI-powered fire shield.</p>
+                </div>
+            </div>
+
+            <!-- Award 4 -->
+            <div class="gallery-item" data-category="awards">
+                <div class="gallery-badge badge-award">
+                    <i class="fas fa-award"></i> Award
+                </div>
+                <img src="images/Gallery/award/AIUB award.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">2024 – AIUB Project Display</h3>
+                    <p class="gallery-desc">Top 5 Finalist nationally for the “Smart Fire & Gas Detector” project; led a team of 3 under Creativity Icon community.</p>
+                </div>
+            </div>
+
+            <!-- Award 5 -->
+            <div class="gallery-item" data-category="awards">
+                <div class="gallery-badge badge-award">
+                    <i class="fas fa-award"></i> Award
+                </div>
+                <img src="images/Gallery/award/ASSET award.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">2024 – CPI Project Display</h3>
+                    <p class="gallery-desc">First Place for the “Smart Fire & Gas Detector” project; led a team of 3 under Creativity Icon community.</p>
+                </div>
+            </div>
+
+            <!-- Award 6 -->
+            <div class="gallery-item" data-category="awards">
+                <div class="gallery-badge badge-award">
+                    <i class="fas fa-award"></i> Award
+                </div>
+                <img src="images/Gallery/award/Kriti award.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">2024 – National Kriti Songbordona Award</h3>
+                    <p class="gallery-desc">Top 1% Diploma CGPA nationwide; recognized at IDEB Bhaban for academic excellence and leadership potential.</p>
+                </div>
+            </div>
+
+            <!-- Award 7 -->
+            <div class="gallery-item" data-category="awards">
+                <div class="gallery-badge badge-award">
+                    <i class="fas fa-award"></i> Award
+                </div>
+                <img src="images/Gallery/award/NEO award.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">2024– National Earth Olympiad (NEO)</h3>
+                    <p class="gallery-desc">Qualified for the National Round of the National Earth Olympiad (NEO) in 2024 and 2025, competing at the national level in environmental science, climate awareness, and sustainability problem-solving.</p>
+                </div>
+            </div>
+
+            <!-- Organization 2 -->
+            <div class="gallery-item" data-category="organizations">
+                <div class="gallery-badge badge-org">
+                    <i class="fas fa-handshake"></i> Organization
+                </div>
+                <img src="images/Gallery/organization/NEO.png" alt="Green Day Events" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Green Day Events</h3>
+                    <p class="gallery-desc">Organizing climate awareness campaigns and training sessions</p>
+                </div>
+            </div>
+
+            <!-- Organization 3 -->
+            <div class="gallery-item" data-category="organizations">
+                <div class="gallery-badge badge-org">
+                    <i class="fas fa-handshake"></i> Organization
+                </div>
+                <img src="images/Gallery/organization/debate neo.png" alt="Green Day Events" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Green Day Events-Debate</h3>
+                    <p class="gallery-desc">Organizing national earth olympiad (NEO) awareness climate effect debate.</p>
+                </div>
+            </div>
+            <!-- Organization 4 -->
+            <div class="gallery-item" data-category="organizations">
+                <div class="gallery-badge badge-org">
+                    <i class="fas fa-handshake"></i> Organization
+                </div>
+                <img src="images/Gallery/organization/EO.png" alt="Green Day Events" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">English Olympiad(EO)-Leadership campaign</h3>
+                    <p class="gallery-desc">Organizing English Olympiad Campus Ambassador Leadership camp.</p>
+                </div>
+            </div>
+
+            <!-- Design 2 -->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/Autocad 3D model design.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Autocad 3D Mold Design</h3>
+                    <p class="gallery-desc">For using in Part of CNC,Lathe machines</p>
+                </div>
+            </div>
+
+            <!-- Design 3 -->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/Autocad 3D design 2.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Autocad 3D Mold Design</h3>
+                    <p class="gallery-desc">For using in Part of CNC,Lathe machines</p>
+                </div>
+            </div>
+
+            <!-- Design 4 -->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/Autocad 3d Mold design 3.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Autocad 3D Mold Design</h3>
+                    <p class="gallery-desc">For using in Part of CNC,Lathe machines</p>
+                </div>
+            </div>
+            
+            <!-- Design 5 -->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/Autocad 3D mold design 4.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Autocad 3D Mold Design</h3>
+                    <p class="gallery-desc">For using in Part of CNC,Lathe machines</p>
+                </div>
+            </div>
+
+            <!-- Design 6 -->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/Autocad 3D mold design 5.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Autocad 3D Mold Design</h3>
+                    <p class="gallery-desc">For using in Part of CNC,Lathe machines</p>
+                </div>
+            </div>
+
+            <!-- Design 7-->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/Autocad 3D mold design 6.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Autocad 3D Mold Design</h3>
+                    <p class="gallery-desc">For using in Part of CNC,Lathe machines</p>
+                </div>
+            </div>
+
+            <!-- Design 8-->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/Arduino LCD blink diagram.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Arduino LCD Display Print Diagram</h3>
+                    <p class="gallery-desc">Arduino Uno R3,BreadBoard,LCD(16*2)</p>
+                </div>
+            </div>
+            <!-- Design 9-->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/LED blink arduino.png" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Arduino LED Blink Diagram</h3>
+                    <p class="gallery-desc">Arduino Uno R3,BreadBoard,Multiple LED, Resistor</p>
+                </div>
+            </div>
+
+            <!-- Design 10-->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/line following robo.webp" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Line Following Robot</h3>
+                    <p class="gallery-desc">This Arduino-based robot uses IR sensors and PWM motor control to autonomously follow a path.</p>
+                </div>
+            </div>
+
+            <!-- Design 11-->
+            <div class="gallery-item" data-category="designs">
+                <div class="gallery-badge badge-design">
+                    <i class="fas fa-cube"></i> Design
+                </div>
+                <img src="images/Gallery/Design/obstacle avoiding robo.webp" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Obstacle Avoiding Robot</h3>
+                    <p class="gallery-desc">This robot is designed to intelligently detect and avoid obstacles in its path using sensors, ensuring smooth navigation without human intervention.</p>
+                </div>
+            </div>
+            
+            
+
+            <!-- Project 2 -->
+            <div class="gallery-item" data-category="projects">
+                <div class="gallery-badge badge-project">
+                    <i class="fas fa-microchip"></i> Project
+                </div>
+                <img src="images/Gallery/projects/AIUB fest.png" class="gallery-img" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">AIUB Science Fest-2024</h3>
+                    <p class="gallery-desc">Visualization in Smart Fire & Gas Detector at AIUB</p>
+                </div>
+            </div>
+        </div>
+        
+        
+
+        
+
+        
+
+        <!-- Modal -->
+        <div class="modal">
+            <div class="modal-content">
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+                <img src="" alt="" class="modal-img">
+                <div class="modal-body">
+                    <h2 class="modal-title"></h2>
+                    <p class="modal-desc"></p>
+                    <div class="modal-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i> <span class="modal-date"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i> <span class="modal-location"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Documenting the journey of innovation and achievement</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 400);
+                        }
+                    });
+                });
+            });
+            
+            // Modal functionality
+            const modal = document.querySelector('.modal');
+            const modalImg = document.querySelector('.modal-img');
+            const modalTitle = document.querySelector('.modal-title');
+            const modalDesc = document.querySelector('.modal-desc');
+            const modalDate = document.querySelector('.modal-date');
+            const modalLocation = document.querySelector('.modal-location');
+            const modalClose = document.querySelector('.modal-close');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const imgSrc = item.querySelector('.gallery-img').getAttribute('src');
+                    const title = item.querySelector('.gallery-title').textContent;
+                    const desc = item.querySelector('.gallery-desc').textContent;
+                    const category = item.getAttribute('data-category');
+                    
+                    modalImg.setAttribute('src', imgSrc);
+                    modalTitle.textContent = title;
+                    modalDesc.textContent = desc;
+                    modalDate.textContent = '2023-2024';
+                    
+                    // Set location based on category
+                    if (category === 'awards') {
+                        modalLocation.textContent = 'National Competition';
+                    } else if (category === 'designs') {
+                        modalLocation.textContent = 'Design Laboratory';
+                    } else if (category === 'organizations') {
+                        modalLocation.textContent = 'Campus Organization';
+                    } else {
+                        modalLocation.textContent = 'Project Implementation';
+                    }
+                    
+                    modal.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            modalClose.addEventListener('click', () => {
+                modal.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Initialize animations
+            const items = document.querySelectorAll('.gallery-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = parseFloat(getComputedStyle(entry.target).animationDelay) || 0;
+                        entry.target.style.animation = `fadeInUp 0.6s ${delay}s forwards`;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            items.forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"5e5fe871e6a64e30a39f7edcc3fc95f9","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
